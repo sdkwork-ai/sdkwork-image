@@ -176,7 +176,11 @@ impl ImageGenerationService {
     ) -> Result<ImageGenerationWire, ImageGenerationServiceError> {
         let record = self
             .store
-            .get(&subject.tenant_id, generation_id.trim())
+            .get(
+                &subject.tenant_id,
+                subject.organization_id.as_deref(),
+                generation_id.trim(),
+            )
             .await
             .map_err(map_repository_error)?
             .ok_or(ImageGenerationServiceError::NotFound)?;
@@ -190,9 +194,12 @@ impl ImageGenerationService {
         page_size: i64,
     ) -> Result<Vec<ImageGenerationWire>, ImageGenerationServiceError> {
         let offset = (page.max(1) - 1) * page_size;
-        let items = self
-            .store
-            .list_wire_json(&subject.tenant_id, page_size, offset)
+        let items = self.store.list_wire_json(
+            &subject.tenant_id,
+            subject.organization_id.as_deref(),
+            page_size,
+            offset,
+        )
             .await
             .map_err(map_repository_error)?;
         items.into_iter().map(decode_wire).collect()
@@ -204,9 +211,11 @@ impl ImageGenerationService {
         generation_id: &str,
         command: ImageGenerationRefreshCommandWire,
     ) -> Result<ImageGenerationWire, ImageGenerationServiceError> {
-        let stored = self
-            .store
-            .get(&subject.tenant_id, generation_id.trim())
+        let stored = self.store.get(
+            &subject.tenant_id,
+            subject.organization_id.as_deref(),
+            generation_id.trim(),
+        )
             .await
             .map_err(map_repository_error)?
             .ok_or(ImageGenerationServiceError::NotFound)?;

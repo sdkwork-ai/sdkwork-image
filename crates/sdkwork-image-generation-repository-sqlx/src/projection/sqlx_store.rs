@@ -10,7 +10,9 @@ use sdkwork_utils_rust::uuid;
 use serde::{Deserialize, Serialize};
 
 use super::lifecycle::{apply_insert_lifecycle_side_effects, apply_refresh_lifecycle_side_effects};
-use super::scope::{actor_user_id, organization_id, parse_scope_id};
+use super::scope::{
+    actor_user_id, organization_id, parse_organization_scope_id, parse_scope_id,
+};
 use super::{GenerationProjectionRecord, GenerationProjectionRepository};
 use crate::RepositoryError;
 
@@ -163,9 +165,11 @@ INSERT INTO {table} (
     async fn get(
         &self,
         tenant_id: &str,
+        organization_id: Option<&str>,
         generation_id: &str,
     ) -> Result<Option<GenerationProjectionRecord>, RepositoryError> {
         let tenant_id = parse_scope_id(tenant_id, "tenant_id")?;
+        let organization_id = parse_organization_scope(organization_id)?;
         let row = match &self.pool {
             DatabasePool::Sqlite(_, _) => {
                 return Err(RepositoryError::Database(
@@ -174,7 +178,7 @@ INSERT INTO {table} (
                 ));
             }
             DatabasePool::Postgres(pool, ctx) => {
-                read_job_row_pg(pool, ctx, tenant_id, generation_id).await?
+                read_job_row_pg(pool, ctx, tenant_id, organization_id, generation_id).await?
             }
         };
         let Some(row) = row else {
@@ -186,10 +190,12 @@ INSERT INTO {table} (
     async fn list_wire_json(
         &self,
         tenant_id: &str,
+        organization_id: Option<&str>,
         limit: i64,
         offset: i64,
     ) -> Result<Vec<serde_json::Value>, RepositoryError> {
         let tenant_id = parse_scope_id(tenant_id, "tenant_id")?;
+        let organization_id = parse_organization_scope(organization_id)?;
         let limit = limit.clamp(1, 100);
         let offset = offset.max(0);
         match &self.pool {
@@ -200,7 +206,7 @@ INSERT INTO {table} (
                 ));
             }
             DatabasePool::Postgres(pool, ctx) => {
-                list_wire_json_pg(pool, ctx, tenant_id, limit, offset).await
+                list_wire_json_pg(pool, ctx, tenant_id, organization_id, limit, offset).await
             }
         }
     }
@@ -214,10 +220,7 @@ INSERT INTO {table} (
         persistence: &ImageGenerationPersistencePlan,
     ) -> Result<(), RepositoryError> {
         let tenant_id = parse_scope_id(tenant_id, "tenant_id")?;
-        let organization_id = match organization_id {
-            Some(value) if !value.trim().is_empty() => parse_scope_id(value, "organization_id")?,
-            _ => 0,
-        };
+        let organization_id = parse_organization_scope(organization_id)?;
         let metadata = JobMetadataSnapshot {
             api_wire: wire_json,
         };
@@ -356,10 +359,7 @@ WHERE tenant_id = $2
         wire_json: serde_json::Value,
     ) -> Result<(), RepositoryError> {
         let tenant_id = parse_scope_id(tenant_id, "tenant_id")?;
-        let organization_id = match organization_id {
-            Some(value) if !value.trim().is_empty() => parse_scope_id(value, "organization_id")?,
-            _ => 0,
-        };
+        let organization_id = parse_organization_scope(organization_id)?;
         let metadata = JobMetadataSnapshot {
             api_wire: wire_json,
         };
@@ -629,10 +629,18 @@ DO UPDATE SET
     Ok(())
 }
 
+fn parse_organization_scope(organization_id: Option<&str>) -> Result<i64, RepositoryError> {
+    match organization_id {
+        Some(value) if !value.trim().is_empty() => parse_organization_scope_id(value),
+        _ => Ok(0),
+    }
+}
+
 async fn read_job_row_pg(
     pool: &sqlx::PgPool,
     ctx: &sdkwork_database_sqlx::PoolContext,
     tenant_id: i64,
+    organization_id: i64,
     generation_id: &str,
 ) -> Result<Option<JobRow>, RepositoryError> {
     let table = ctx.table_name("image_generation_job");
@@ -658,10 +666,12 @@ SELECT organization_id, user_id, scene, provider_code, provider_state, metadata,
        job_status, drive_sync_status, provider_task_id, provider_status, uuid
 FROM {table}
 WHERE tenant_id = $1 AND uuid = $2 AND deleted_at IS NULL
+  AND ($3 = 0 OR organization_id = $3)
 "#
     )))
     .bind(tenant_id)
     .bind(generation_id)
+    .bind(organization_id)
     .fetch_optional(pool)
     .await?;
     Ok(row.map(
@@ -699,6 +709,7 @@ async fn list_wire_json_pg(
     pool: &sqlx::PgPool,
     ctx: &sdkwork_database_sqlx::PoolContext,
     tenant_id: i64,
+    organization_id: i64,
     limit: i64,
     offset: i64,
 ) -> Result<Vec<serde_json::Value>, RepositoryError> {
@@ -707,11 +718,13 @@ async fn list_wire_json_pg(
         r#"
 SELECT metadata FROM {table}
 WHERE tenant_id = $1 AND deleted_at IS NULL
+  AND ($2 = 0 OR organization_id = $2)
 ORDER BY id DESC
-LIMIT $2 OFFSET $3
+LIMIT $3 OFFSET $4
 "#
     )))
     .bind(tenant_id)
+    .bind(organization_id)
     .bind(limit)
     .bind(offset)
     .fetch_all(pool)

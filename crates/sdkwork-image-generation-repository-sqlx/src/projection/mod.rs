@@ -9,7 +9,7 @@ pub use background::{
     SqlxImageGenerationBackgroundRepository,
 };
 pub use memory::InMemoryGenerationProjectionRepository;
-pub use scope::{actor_user_id, parse_scope_id};
+pub use scope::{actor_user_id, parse_organization_scope_id, parse_scope_id};
 pub use sqlx_store::SqlxGenerationProjectionRepository;
 
 use async_trait::async_trait;
@@ -44,12 +44,14 @@ pub trait GenerationProjectionRepository: Send + Sync {
     async fn get(
         &self,
         tenant_id: &str,
+        organization_id: Option<&str>,
         generation_id: &str,
     ) -> Result<Option<GenerationProjectionRecord>, RepositoryError>;
 
     async fn list_wire_json(
         &self,
         tenant_id: &str,
+        organization_id: Option<&str>,
         limit: i64,
         offset: i64,
     ) -> Result<Vec<serde_json::Value>, RepositoryError>;

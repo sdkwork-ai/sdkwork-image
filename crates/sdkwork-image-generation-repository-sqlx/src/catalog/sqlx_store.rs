@@ -9,7 +9,7 @@ use super::{
     ImageEditTaskRecord, ImageGalleryItemCreateCommand, ImageGalleryItemRecord, ImageGalleryRecord,
     ImagePresetRecord,
 };
-use crate::parse_scope_id;
+use crate::projection::{parse_organization_scope_id, parse_scope_id};
 use crate::RepositoryError;
 
 #[derive(Clone)]
@@ -583,7 +583,7 @@ WHERE t.tenant_id = $1 AND t.organization_id = $2 AND t.uuid = $3 AND t.deleted_
 fn scope_ids(scope: &ImageCatalogScope) -> Result<(i64, i64), RepositoryError> {
     let tenant_id = parse_scope_id(&scope.tenant_id, "tenant_id")?;
     let organization_id = match scope.organization_id.as_deref() {
-        Some(value) if !value.trim().is_empty() => parse_scope_id(value, "organization_id")?,
+        Some(value) if !value.trim().is_empty() => parse_organization_scope_id(value)?,
         _ => 0,
     };
     Ok((tenant_id, organization_id))
