@@ -50,8 +50,7 @@
     "@sdkwork/image-contracts": "workspace:*",
     "@sdkwork/utils": "workspace:*",
     "lucide-react": "catalog:",
-    "react-i18next": "catalog:",
-    "react": "catalog:"
+    "react-i18next": "catalog:"
   },
   "peerDependencies": {
     "@sdkwork/ui-pc-react": "workspace:*",
