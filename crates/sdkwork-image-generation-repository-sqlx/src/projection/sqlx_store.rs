@@ -666,7 +666,7 @@ SELECT organization_id, user_id, scene, provider_code, provider_state, metadata,
        job_status, drive_sync_status, provider_task_id, provider_status, uuid
 FROM {table}
 WHERE tenant_id = $1 AND uuid = $2 AND deleted_at IS NULL
-  AND ($3 = 0 OR organization_id = $3)
+  AND organization_id = $3
 "#
     )))
     .bind(tenant_id)
@@ -718,7 +718,7 @@ async fn list_wire_json_pg(
         r#"
 SELECT metadata FROM {table}
 WHERE tenant_id = $1 AND deleted_at IS NULL
-  AND ($2 = 0 OR organization_id = $2)
+  AND organization_id = $2
 ORDER BY id DESC
 LIMIT $3 OFFSET $4
 "#
