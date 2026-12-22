@@ -26,9 +26,9 @@ pub fn resolve_sdk_operation_route(operation: ImageProviderOperation) -> Option<
         | ImageProviderOperation::NanoBananaImageGeneration => None,
         ImageProviderOperation::ViduReferenceToImageGeneration => Some(SdkOperationRoute {
             create_resource: "images_vidu",
-            create_method: "create_ent_v2_reference2image",
+            create_method: "create_reference2image",
             retrieve_resource: Some("videos_vidu"),
-            retrieve_method: Some("list_ent_v2_tasks_creations"),
+            retrieve_method: Some("retrieve_creations"),
         }),
         ImageProviderOperation::ProviderNativeImageGeneration => None,
     }

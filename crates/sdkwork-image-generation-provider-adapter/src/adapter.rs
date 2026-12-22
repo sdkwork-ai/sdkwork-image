@@ -234,7 +234,7 @@ impl ImageGenerationProviderAdapter {
                 let task = self
                     .client()?
                     .images_vidu()
-                    .create_ent_v2_reference2image(&request)
+                    .create_reference2image(&request)
                     .await
                     .map_err(map_sdk_error)?;
                 normalize_vidu_image_generation_task_result(&plan.provider_code, task)
@@ -264,7 +264,7 @@ impl ImageGenerationProviderAdapter {
                 let task = self
                     .client()?
                     .videos_vidu()
-                    .list_ent_v2_tasks_creations(provider_task_id)
+                    .retrieve_creations(provider_task_id)
                     .await
                     .map_err(map_sdk_error)?;
                 normalize_vidu_task_creations_result(&plan.provider_code, task)
