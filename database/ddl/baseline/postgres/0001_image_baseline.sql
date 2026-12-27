@@ -370,6 +370,13 @@ CREATE INDEX IF NOT EXISTS idx_image_provider_task_job
     ON image_provider_task (tenant_id, organization_id, generation_job_id, updated_at, id);
 CREATE INDEX IF NOT EXISTS idx_image_provider_task_poll
     ON image_provider_task (tenant_id, organization_id, dispatch_status, next_poll_at, id);
+-- Global background poll worker scans due tasks across tenants in next_poll_at
+-- order; the tenant-leading index above cannot serve that global order.
+CREATE INDEX IF NOT EXISTS idx_image_provider_task_due_poll
+    ON image_provider_task (next_poll_at ASC NULLS FIRST, id)
+    WHERE deleted_at IS NULL
+      AND provider_task_id IS NOT NULL
+      AND dispatch_status IN ('submitted', 'rendering', 'pending');
 
 CREATE TABLE IF NOT EXISTS image_provider_webhook_event (
     id BIGSERIAL PRIMARY KEY,
@@ -431,6 +438,11 @@ CREATE TABLE IF NOT EXISTS image_notification_outbox (
 
 CREATE INDEX IF NOT EXISTS idx_image_notification_outbox_delivery
     ON image_notification_outbox (tenant_id, organization_id, delivery_status, next_delivery_at, id);
+-- Global background dispatch worker drains pending outbox rows across tenants
+-- in next_delivery_at order and filters soft deletes.
+CREATE INDEX IF NOT EXISTS idx_image_notification_outbox_due_delivery
+    ON image_notification_outbox (next_delivery_at ASC NULLS FIRST, id)
+    WHERE deleted_at IS NULL AND delivery_status = 'pending';
 CREATE INDEX IF NOT EXISTS idx_image_notification_outbox_aggregate
     ON image_notification_outbox (aggregate_type, aggregate_id, created_at, id);
 
