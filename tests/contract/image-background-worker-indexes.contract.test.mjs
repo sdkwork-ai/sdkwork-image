@@ -45,4 +45,41 @@ assert.match(background, /WHERE t\.dispatch_status IN \('submitted', 'rendering'
 assert.match(background, /ORDER BY next_delivery_at NULLS FIRST, id/);
 assert.match(background, /WHERE delivery_status = 'pending'/);
 
+// Catalog leading-wildcard ILIKE paths need trigram GIN indexes in both the
+// fresh baseline and the online migration.
+const baselineText = baseline;
+const up3 = readFileSync(
+  path.join(ROOT, 'database/migrations/postgres/0003_image_catalog_search_trgm_indexes.up.sql'),
+  'utf8',
+);
+const catalog = readFileSync(
+  path.join(ROOT, 'crates/sdkwork-image-generation-repository-sqlx/src/catalog/sqlx_store.rs'),
+  'utf8',
+);
+for (const sql of [baselineText, up3]) {
+  for (const index of [
+    'idx_image_preset_title_trgm',
+    'idx_image_preset_key_trgm',
+    'idx_image_asset_title_trgm',
+    'idx_image_asset_prompt_trgm',
+    'idx_image_gallery_title_trgm',
+    'idx_image_gallery_key_trgm',
+  ]) {
+    assert.match(sql, new RegExp(index));
+  }
+  assert.match(sql, /USING GIN \(title gin_trgm_ops\)/);
+  assert.match(sql, /USING GIN \(prompt gin_trgm_ops\)/);
+}
+assert.match(baselineText, /CREATE EXTENSION IF NOT EXISTS pg_trgm;/);
+// Gallery item counts must bind the gallery's tenant/organization so the
+// gallery_id index can serve the correlated count instead of scanning items.
+assert.match(
+  catalog,
+  /gi\.tenant_id = g\.tenant_id AND gi\.organization_id = g\.organization_id[\s\S]*gi\.gallery_id = g\.id/,
+);
+assert.doesNotMatch(
+  catalog,
+  /FROM \{item_table\} gi WHERE gi\.gallery_id = g\.id/,
+);
+
 process.stdout.write('image-background-worker-indexes.contract.test.mjs passed\n');

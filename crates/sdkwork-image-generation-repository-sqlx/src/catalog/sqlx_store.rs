@@ -327,7 +327,9 @@ WHERE tenant_id = $1 AND organization_id = $2 AND uuid = $3 AND deleted_at IS NU
                     sqlx::query_as::<_, (String, String, String, Option<String>, i64)>(sqlx::AssertSqlSafe(format!(
                         r#"
 SELECT g.uuid, g.gallery_key, g.title, g.description,
-       COALESCE((SELECT COUNT(1) FROM {item_table} gi WHERE gi.gallery_id = g.id AND gi.deleted_at IS NULL), 0)
+       COALESCE((SELECT COUNT(1) FROM {item_table} gi
+                 WHERE gi.tenant_id = g.tenant_id AND gi.organization_id = g.organization_id
+                   AND gi.gallery_id = g.id AND gi.deleted_at IS NULL), 0)
 FROM {table} g
 WHERE g.tenant_id = $1 AND g.organization_id = $2 AND g.deleted_at IS NULL AND g.status = 1
   AND (g.title ILIKE $5 OR g.gallery_key ILIKE $5)
@@ -346,7 +348,9 @@ LIMIT $3 OFFSET $4
                     sqlx::query_as::<_, (String, String, String, Option<String>, i64)>(sqlx::AssertSqlSafe(format!(
                         r#"
 SELECT g.uuid, g.gallery_key, g.title, g.description,
-       COALESCE((SELECT COUNT(1) FROM {item_table} gi WHERE gi.gallery_id = g.id AND gi.deleted_at IS NULL), 0)
+       COALESCE((SELECT COUNT(1) FROM {item_table} gi
+                 WHERE gi.tenant_id = g.tenant_id AND gi.organization_id = g.organization_id
+                   AND gi.gallery_id = g.id AND gi.deleted_at IS NULL), 0)
 FROM {table} g
 WHERE g.tenant_id = $1 AND g.organization_id = $2 AND g.deleted_at IS NULL AND g.status = 1
 ORDER BY g.updated_at DESC, g.id DESC

@@ -16,6 +16,8 @@
 -- Consolidated legacy baseline for sdkwork-image database module.
 -- source: crates/sdkwork-image-generation-repository-sqlx/migrations/*.sql
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 CREATE TABLE IF NOT EXISTS image_preset (
     id BIGSERIAL PRIMARY KEY,
     uuid VARCHAR(64) NOT NULL UNIQUE,
@@ -44,6 +46,10 @@ CREATE TABLE IF NOT EXISTS image_preset (
 
 CREATE UNIQUE INDEX IF NOT EXISTS uk_image_preset_key ON image_preset (tenant_id, organization_id, preset_key);
 CREATE INDEX IF NOT EXISTS idx_image_preset_scope_status ON image_preset (tenant_id, organization_id, status, updated_at, id);
+-- Catalog search uses leading-wildcard ILIKE on title/key; trigram GIN makes
+-- those search predicates indexable instead of filtering every scoped row.
+CREATE INDEX IF NOT EXISTS idx_image_preset_title_trgm ON image_preset USING GIN (title gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_image_preset_key_trgm ON image_preset USING GIN (preset_key gin_trgm_ops);
 
 CREATE TABLE IF NOT EXISTS image_generation_job (
     id BIGSERIAL PRIMARY KEY,
@@ -162,6 +168,8 @@ CREATE INDEX IF NOT EXISTS idx_image_asset_job ON image_asset (tenant_id, organi
 CREATE INDEX IF NOT EXISTS idx_image_asset_edit_task ON image_asset (tenant_id, organization_id, edit_task_id, updated_at, id);
 CREATE INDEX IF NOT EXISTS idx_image_asset_gallery ON image_asset (tenant_id, organization_id, gallery_id, updated_at, id);
 CREATE INDEX IF NOT EXISTS idx_image_asset_scope_status ON image_asset (tenant_id, organization_id, visibility, status, updated_at, id);
+CREATE INDEX IF NOT EXISTS idx_image_asset_title_trgm ON image_asset USING GIN (title gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_image_asset_prompt_trgm ON image_asset USING GIN (prompt gin_trgm_ops);
 
 CREATE TABLE IF NOT EXISTS image_gallery (
     id BIGSERIAL PRIMARY KEY,
@@ -188,6 +196,8 @@ CREATE TABLE IF NOT EXISTS image_gallery (
 CREATE UNIQUE INDEX IF NOT EXISTS uk_image_gallery_key ON image_gallery (tenant_id, organization_id, gallery_key);
 CREATE INDEX IF NOT EXISTS idx_image_gallery_scope_status ON image_gallery (tenant_id, organization_id, visibility, status, updated_at, id);
 CREATE INDEX IF NOT EXISTS idx_image_gallery_owner ON image_gallery (tenant_id, organization_id, owner_user_id, updated_at, id);
+CREATE INDEX IF NOT EXISTS idx_image_gallery_title_trgm ON image_gallery USING GIN (title gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_image_gallery_key_trgm ON image_gallery USING GIN (gallery_key gin_trgm_ops);
 
 CREATE TABLE IF NOT EXISTS image_gallery_item (
     id BIGSERIAL PRIMARY KEY,
