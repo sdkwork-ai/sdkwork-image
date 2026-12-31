@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:b0c6188aea462036f89d58c6c263eb1219a9aa40c75544f36e621b1495422455",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-image-sdk",
+  "sdkName": "sdkwork-image-sdk",
+  "title": "SDKWork Image Open API SDK",
+  "sdkOwner": "sdkwork-image",
+  "apiAuthority": "sdkwork-image-open-api",
+  "apiPrefix": "/image/v3/api",
+  "surface": "open-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "api-key"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/image-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/image-sdk",
+      "transportPackageName": "sdkwork-image-sdk-generated-typescript",
+      "workspace": "sdkwork-image-sdk-typescript",
+      "generatedOutput": "sdkwork-image-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-image-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/image-sdk",
+      "status": "materialized",
+      "version": null
+    }
+  ],
+  "resources": [
+    {
+      "name": "imageCompat.compat.openai.images",
+      "tag": "imageCompat",
+      "operations": [
+        {
+          "operationId": "compat.openai.images.create",
+          "callPath": "imageCompat.compat.openai.images.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/image/v3/api/compat/openai/images/generations",
+          "auth": "api-key",
+          "summary": "Compat openai images generate."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/image-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-image-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -NoProfile -Command \"Get-Content specs/component.spec.json -Raw | ConvertFrom-Json | Out-Null\""
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

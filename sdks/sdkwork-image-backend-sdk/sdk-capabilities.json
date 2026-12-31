@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:e761b99bb168419d6bbbfbfbfe96e4b60374cb27fc6cb2c5206cc854d246faf1",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-image-backend-sdk",
+  "sdkName": "sdkwork-image-backend-sdk",
+  "title": "SDKWork Image Backend API SDK",
+  "sdkOwner": "sdkwork-image",
+  "apiAuthority": "sdkwork-image-backend-api",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/image-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/image-backend-sdk",
+      "transportPackageName": "sdkwork-image-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-image-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-image-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-image-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/image-backend-sdk",
+      "status": "materialized",
+      "version": null
+    }
+  ],
+  "resources": [
+    {
+      "name": "image.assets",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "assets.list",
+          "callPath": "image.assets.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/assets",
+          "auth": "dual-token",
+          "summary": "Assets list."
+        },
+        {
+          "operationId": "assets.retrieve",
+          "callPath": "image.assets.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/assets/{assetId}",
+          "auth": "dual-token",
+          "summary": "Assets retrieve."
+        },
+        {
+          "operationId": "assets.update",
+          "callPath": "image.assets.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/image/assets/{assetId}",
+          "auth": "dual-token",
+          "summary": "Assets update."
+        },
+        {
+          "operationId": "assets.delete",
+          "callPath": "image.assets.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/image/assets/{assetId}",
+          "auth": "dual-token",
+          "summary": "Assets delete."
+        }
+      ]
+    },
+    {
+      "name": "image.editTasks",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "editTasks.list",
+          "callPath": "image.editTasks.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/edit_tasks",
+          "auth": "dual-token",
+          "summary": "Edit Tasks list."
+        },
+        {
+          "operationId": "editTasks.retrieve",
+          "callPath": "image.editTasks.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/edit_tasks/{taskId}",
+          "auth": "dual-token",
+          "summary": "Edit Tasks retrieve."
+        }
+      ]
+    },
+    {
+      "name": "image.galleries",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "galleries.list",
+          "callPath": "image.galleries.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/galleries",
+          "auth": "dual-token",
+          "summary": "Galleries list."
+        },
+        {
+          "operationId": "galleries.create",
+          "callPath": "image.galleries.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/galleries",
+          "auth": "dual-token",
+          "summary": "Galleries create."
+        },
+        {
+          "operationId": "galleries.retrieve",
+          "callPath": "image.galleries.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/galleries/{galleryId}",
+          "auth": "dual-token",
+          "summary": "Galleries retrieve."
+        },
+        {
+          "operationId": "galleries.update",
+          "callPath": "image.galleries.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/image/galleries/{galleryId}",
+          "auth": "dual-token",
+          "summary": "Galleries update."
+        },
+        {
+          "operationId": "galleries.delete",
+          "callPath": "image.galleries.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/image/galleries/{galleryId}",
+          "auth": "dual-token",
+          "summary": "Galleries delete."
+        }
+      ]
+    },
+    {
+      "name": "image.galleries.items",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "galleries.items.list",
+          "callPath": "image.galleries.items.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/galleries/{galleryId}/items",
+          "auth": "dual-token",
+          "summary": "Galleries items list."
+        },
+        {
+          "operationId": "galleries.items.create",
+          "callPath": "image.galleries.items.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/galleries/{galleryId}/items",
+          "auth": "dual-token",
+          "summary": "Galleries items create."
+        },
+        {
+          "operationId": "galleries.items.delete",
+          "callPath": "image.galleries.items.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/image/galleries/{galleryId}/items/{itemId}",
+          "auth": "dual-token",
+          "summary": "Galleries items delete."
+        }
+      ]
+    },
+    {
+      "name": "image.generations",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "generations.list",
+          "callPath": "image.generations.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/generations",
+          "auth": "dual-token",
+          "summary": "Generations list."
+        },
+        {
+          "operationId": "generations.retrieve",
+          "callPath": "image.generations.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/generations/{generationId}",
+          "auth": "dual-token",
+          "summary": "Generations retrieve."
+        },
+        {
+          "operationId": "generations.cancel",
+          "callPath": "image.generations.cancel",
+          "action": "cancel",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/generations/{generationId}/cancel",
+          "auth": "dual-token",
+          "summary": "Generations cancel."
+        },
+        {
+          "operationId": "generations.refresh",
+          "callPath": "image.generations.refresh",
+          "action": "refresh",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/generations/{generationId}/refresh",
+          "auth": "dual-token",
+          "summary": "Generations refresh."
+        },
+        {
+          "operationId": "generations.retry",
+          "callPath": "image.generations.retry",
+          "action": "retry",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/generations/{generationId}/retry",
+          "auth": "dual-token",
+          "summary": "Generations retry."
+        }
+      ]
+    },
+    {
+      "name": "image.presets",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "presets.list",
+          "callPath": "image.presets.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/presets",
+          "auth": "dual-token",
+          "summary": "Presets list."
+        },
+        {
+          "operationId": "presets.create",
+          "callPath": "image.presets.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/presets",
+          "auth": "dual-token",
+          "summary": "Presets create."
+        },
+        {
+          "operationId": "presets.retrieve",
+          "callPath": "image.presets.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/image/presets/{presetId}",
+          "auth": "dual-token",
+          "summary": "Presets retrieve."
+        },
+        {
+          "operationId": "presets.update",
+          "callPath": "image.presets.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/image/presets/{presetId}",
+          "auth": "dual-token",
+          "summary": "Presets update."
+        },
+        {
+          "operationId": "presets.delete",
+          "callPath": "image.presets.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/image/presets/{presetId}",
+          "auth": "dual-token",
+          "summary": "Presets delete."
+        }
+      ]
+    },
+    {
+      "name": "image.providerWebhooks",
+      "tag": "image",
+      "operations": [
+        {
+          "operationId": "providerWebhooks.create",
+          "callPath": "image.providerWebhooks.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/backend/v3/api/image/provider_webhooks/{providerCode}",
+          "auth": "dual-token",
+          "summary": "Provider Webhooks receive."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/image-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-image-backend-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "powershell -NoProfile -Command \"Get-Content specs/component.spec.json -Raw | ConvertFrom-Json | Out-Null\""
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

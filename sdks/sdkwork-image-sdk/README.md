@@ -60,3 +60,61 @@ Extension points are limited to declared public exports, runtime entrypoints, SD
 ### Owner And Status
 
 Owner and lifecycle status are tracked in `specs/component.spec.json`.
+
+<!-- sdkwork:sdk-docs:start -->
+<!-- sdkwork-docs:hash=b0c6188aea462036f89d58c6c263eb1219a9aa40c75544f36e621b1495422455 template=1 -->
+## SDK Capability Reference (Generated)
+
+> Generated from `sdk-manifest.json`, `specs/component.spec.json`, and the family OpenAPI contract by `sdkwork-specs/tools/sync-sdk-docs.mjs`. Do not edit this block by hand; run the sync command after regenerating the SDK.
+
+### Contract
+
+| Fact | Value |
+| --- | --- |
+| Title | SDKWork Image Open API SDK |
+| SDK family | `sdkwork-image-sdk` |
+| SDK owner | `sdkwork-image` |
+| API authority | `sdkwork-image-open-api` |
+| Surface | `open-api` |
+| API prefix | `/image/v3/api` |
+| Protocol | `http-openapi` |
+| Auth | api-key |
+| Primary client | `see generated README` |
+| License | `AGPL-3.0-or-later` |
+
+### Resource Operations
+
+| Resource | Action | HTTP | Auth | Call path | Summary |
+| --- | --- | --- | --- | --- | --- |
+| `imageCompat.compat.openai.images` | `create` | `POST /image/v3/api/compat/openai/images/generations` | api-key | `imageCompat.compat.openai.images.create` | Compat openai images generate. |
+
+### Language Packages
+
+| Language | Package | Install | Workspace | Status |
+| --- | --- | --- | --- | --- |
+| TypeScript | `@sdkwork/image-sdk` | `npm install @sdkwork/image-sdk` | `sdkwork-image-sdk-typescript` | materialized |
+
+### Dependency SDKs
+
+No dependency SDKs declared (`sdkDependencies: []`).
+
+### Agent And Machine Entrypoints
+
+- [AGENTS.md](AGENTS.md) — agent integration guide
+- [sdk-capabilities.json](sdk-capabilities.json) — machine-readable capability index
+- [image-sdk-integration/SKILL.md](skills/image-sdk-integration/SKILL.md) — integration skill (declared in [skills/README.md](skills/README.md))
+- Generated language READMEs: `sdkwork-image-sdk-typescript/generated/server-openapi/README.md`
+
+### Regenerate And Verify
+
+Run from the repository root:
+
+```bash
+node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .
+node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .
+```
+
+### License
+
+`AGPL-3.0-or-later` — see repository [LICENSE](../../LICENSE).
+<!-- sdkwork:sdk-docs:end -->
